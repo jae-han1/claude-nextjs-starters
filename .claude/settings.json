@@ -4,5 +4,32 @@
       "command": "npx",
       "args": ["@playwright/mcp@latest"]
     }
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '파일이 수정되었습니다'",
+            "statusMessage": "파일 검증 중...",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '세션이 시작되었습니다'",
+            "statusMessage": "초기화 중..."
+          }
+        ]
+      }
+    ]
   }
 }
