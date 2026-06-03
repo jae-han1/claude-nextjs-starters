@@ -6,7 +6,12 @@ $OutputEncoding = [System.Text.Encoding]::UTF8
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 $time = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
-$webhookUrl = "https://hooks.slack.com/services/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"
+$webhookUrl = $env:SLACK_WEBHOOK_URL
+
+if (-not $webhookUrl) {
+    Write-Error "SLACK_WEBHOOK_URL 환경변수가 설정되지 않았습니다"
+    exit 1
+}
 
 try {
     $stdinRaw = [Console]::In.ReadToEnd()
