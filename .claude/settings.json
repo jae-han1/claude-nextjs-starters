@@ -1,4 +1,4 @@
-{
+﻿{
   "mcpServers": {
     "playwright": {
       "command": "npx",
@@ -12,36 +12,26 @@
         "hooks": [
           {
             "type": "command",
-            "command": "echo 'Tool이 실행됩니다'",
-            "statusMessage": "준비 중..."
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Write|Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "echo '파일이 수정되었습니다'",
-            "statusMessage": "파일 검증 중...",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .claude/slack-notify.ps1 -EventType permission",
+            "statusMessage": "Slack 권한 요청 알림 전송 중...",
             "timeout": 10
           }
         ]
       }
     ],
-    "SessionStart": [
+    "Stop": [
       {
         "matcher": "",
         "hooks": [
           {
             "type": "command",
-            "command": "echo '세션이 시작되었습니다'",
-            "statusMessage": "초기화 중..."
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File .claude/slack-notify.ps1 -EventType stop",
+            "statusMessage": "Slack 업무 완료 알림 전송 중...",
+            "timeout": 10
           }
         ]
       }
     ]
   }
 }
+
